@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".MainActivity">
+
+    <include
+        android:id="@+id/included_top_bar"
+        layout="@layout/top_bar" />
+
+    <fragment
+        android:id="@+id/map"
+        android:name="com.google.android.gms.maps.SupportMapFragment"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginTop="56dp"/>
+
+    <LinearLayout
+        android:id="@+id/bottom_sheet"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_bottom_sheet"
+        android:orientation="vertical"
+        android:paddingHorizontal="24dp"
+        android:paddingBottom="30dp"
+        android:paddingTop="12dp"
+        android:elevation="20dp"
+        app:behavior_hideable="true"
+        app:behavior_peekHeight="0dp"
+
+        app:layout_behavior="com.google.android.material.bottomsheet.BottomSheetBehavior"
+        >
+
+        <View
+            android:layout_width="40dp"
+            android:layout_height="4dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginBottom="20dp"
+            android:background="#E0E0E0" />
+
+        <TextView
+            android:id="@+id/detail_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="카페 이름"
+            android:textColor="#222222"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/detail_address"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="서울특별시 성동구"
+            android:textColor="#888888"
+            android:textSize="14sp" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginVertical="20dp"
+            android:background="#F0F0F0" />
+
+        <TextView
+            android:id="@+id/detail_noise"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="0.0 dB"
+            android:textColor="#000000"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/detail_recommend"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="#F8F9FA"
+            android:padding="16dp"
+            android:text="정보를 불러오는 중..."
+            android:textColor="#333333"
+            android:textSize="15sp"
+            android:lineSpacingExtra="4dp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="요일별 평균 소음 통계"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:layout_marginTop="24dp"
+            android:textColor="#222222"/>
+
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:paddingBottom="4dp">
+
+                <Button android:id="@+id/btn_mon" style="@style/Widget.MaterialComponents.Button.TextButton" android:layout_width="50dp" android:layout_height="wrap_content" android:text="월" android:minWidth="0dp" android:padding="0dp"/>
+                <Button android:id="@+id/btn_tue" style="@style/Widget.MaterialComponents.Button.TextButton" android:layout_width="50dp" android:layout_height="wrap_content" android:text="화" android:minWidth="0dp" android:padding="0dp"/>
+                <Button android:id="@+id/btn_wed" style="@style/Widget.MaterialComponents.Button.TextButton" android:layout_width="50dp" android:layout_height="wrap_content" android:text="수" android:minWidth="0dp" android:padding="0dp"/>
+                <Button android:id="@+id/btn_thu" style="@style/Widget.MaterialComponents.Button.TextButton" android:layout_width="50dp" android:layout_height="wrap_content" android:text="목" android:minWidth="0dp" android:padding="0dp"/>
+                <Button android:id="@+id/btn_fri" style="@style/Widget.MaterialComponents.Button.TextButton" android:layout_width="50dp" android:layout_height="wrap_content" android:text="금" android:minWidth="0dp" android:padding="0dp"/>
+                <Button android:id="@+id/btn_sat" style="@style/Widget.MaterialComponents.Button.TextButton" android:layout_width="50dp" android:layout_height="wrap_content" android:text="토" android:minWidth="0dp" android:padding="0dp"/>
+                <Button android:id="@+id/btn_sun" style="@style/Widget.MaterialComponents.Button.TextButton" android:layout_width="50dp" android:layout_height="wrap_content" android:text="일" android:minWidth="0dp" android:padding="0dp"/>
+            </LinearLayout>
+        </HorizontalScrollView>
+
+        <com.github.mikephil.charting.charts.BarChart
+            android:id="@+id/noise_bar_chart"
+            android:layout_width="match_parent"
+            android:layout_height="200dp"
+            android:layout_marginTop="10dp" />
+
+    </LinearLayout>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>
