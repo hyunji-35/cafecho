@@ -1,0 +1,38 @@
+# ===== 비밀 정보 (절대 올리지 않기) =====
+secrets.h
+google-services.json
+GoogleService-Info.plist
+local.properties
+*serviceAccount*.json
+*service-account*.json
+*-firebase-adminsdk-*.json
+.env
+.env.*
+
+# ===== Android =====
+.gradle/
+.idea/
+.kotlin/
+*.iml
+build/
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+*.keystore
+*.jks
+
+# ===== Python / Firebase Functions =====
+__pycache__/
+*.pyc
+venv/
+.venv/
+*.local
+firebase-debug.log
+firebase-debug.*.log
+.firebase/
+
+# ===== OS =====
+.DS_Store
+Thumbs.db
